@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FaUser, FaUsers, FaClipboardList, FaChartBar, FaCogs,
-  FaSignOutAlt, FaHome, FaBell, FaChevronDown, Fa500Px
+  FaSignOutAlt, FaHome, FaBell, Fa500Px
 } from "react-icons/fa";
 import Dashboard from "../components/admin/Dashboard";
 import EnrolledMembers from "../components/admin/EnrolledMembers";
@@ -12,11 +12,13 @@ import Reports from "../components/admin/Reports";
 import Settings from "../components/admin/Settings";
 import UserDropdown from "../components/common/UserDropdown";
 import logo from "../assets/stiveslogo.png";
+import { useNavigate } from "react-router-dom";
 
 export default function AdminDashboard() {
   const [active, setActive] = useState("dashboard");
   const [adminName, setAdminName] = useState("Admin");
-
+  const navigate = useNavigate();
+  
   useEffect(() => {
     const storedName = localStorage.getItem("name");
     if (storedName) setAdminName(storedName);
@@ -72,7 +74,7 @@ export default function AdminDashboard() {
           ))}
         </nav>
         <button
-          onClick={() => { localStorage.clear(); window.location.href = "/login"; }}
+          onClick={() => { localStorage.clear(); navigate("/login"); }}
           className="flex items-center gap-2 px-5 py-3 mt-auto hover:bg-red-500 transition-colors"
         >
           <FaSignOutAlt /> Logout

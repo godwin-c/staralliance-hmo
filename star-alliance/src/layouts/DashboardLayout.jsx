@@ -13,10 +13,12 @@ import {
   ArrowRightOnRectangleIcon,
 } from "@heroicons/react/24/outline";
 import logo from "../assets/stiveslogo.png";
+import { useNavigate } from "react-router-dom";
 
 export default function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
+const navigate = useNavigate();
 
   const APP_BASE_URL =
     import.meta.env.VITE_APP_BASE_URL || "http://localhost:5000/";
@@ -30,7 +32,7 @@ export default function DashboardLayout() {
       ["name", "email", "role", "facility_name", "id", "token"].forEach((k) =>
         localStorage.removeItem(k)
       );
-      window.location.href = "/login";
+      navigate("/login");
     }
   };
 

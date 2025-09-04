@@ -19,12 +19,14 @@ import CreateEncounter from "../components/CreateEncounter";
 import MyRecentEnrolments from "../components/MyRecentEnrolments";
 import MyRecentEncounters from "../components/MyRecentEncounters";
 import UserDashboard from "../components/UserDashboard";
+import { useNavigate } from "react-router-dom";
 
 export default function HomePage() {
   const APP_BASE_URL = import.meta.env.VITE_APP_BASE_URL || "http://localhost:5000/";
   const [pageTitle, setPageTitle] = useState("My Dashboard");
   const [activePage, setActivePage] = useState("userdashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const navigate = useNavigate();
 
   const menuItems = [
     { name: "User Dashboard", key: "userdashboard", icon: HomeIcon, component: <UserDashboard /> },
@@ -68,7 +70,7 @@ export default function HomePage() {
       ["name", "email", "role", "facility_name", "id", "token"].forEach((k) =>
         localStorage.removeItem(k)
       );
-      window.location.href = "/login";
+      navigate("/login");
     }
   };
 

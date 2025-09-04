@@ -68,7 +68,7 @@ import RequireAuth from "./middleware/RequireAuth";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/staralliance">
       <AuthProvider>
         <Routes>
           <Route path="/" element={<Home />} />
